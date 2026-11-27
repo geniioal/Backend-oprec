@@ -13,7 +13,7 @@ RESTful API sederhana untuk mengelola daftar tugas (To-Do List) menggunakan **Py
 * **Security:** PyJWT, Passlib (`bcrypt`)
 
 ## Cara Menjalankan di Komputer Lokal
-1. Clone repository ini dan masuk ke folder proyek:
+1. **Clone repository ini dan masuk ke folder proyek:**
    ```bash
    git clone https://github.com/geniioal/Backend-oprec.git
    cd Backend-oprec
@@ -47,7 +47,7 @@ RESTful API sederhana untuk mengelola daftar tugas (To-Do List) menggunakan **Py
    ```bash
    uvicorn app.main:app --reload
    ```
-   
+
 ## Dokumentasi API (Hasil Uji Postman)
 
 ### 1. Register Akun Baru
