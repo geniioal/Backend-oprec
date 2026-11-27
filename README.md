@@ -17,22 +17,37 @@ RESTful API sederhana untuk mengelola daftar tugas (To-Do List) menggunakan **Py
    ```bash
    git clone https://github.com/geniioal/Backend-oprec.git
    cd Backend-oprec
-2. Buat dan aktifkan virtual environment:
-    python -m venv venv
-    # Windows:
-    venv\Scripts\activate
-    # Mac/Linux:
-    source venv/bin/activate
-3. Instal seluruh library yang dibutuhkan:
-    pip install -r requirements.txt
-4. Buat file .env di folder utama proyek dan isi dengan format berikut:
-    DATABASE_URL=postgresql+psycopg://user:password@host/nama_database
-    SECRET_KEY=isi_dengan_kode_rahasia_bebas
-    ALGORITHM=HS256
-    ACCESS_TOKEN_EXPIRE_MINUTES=30
-5. Jalankan server:
-    uvicorn app.main:app --reload
+   ```
 
+2. **Buat dan aktifkan *virtual environment*:**
+   ```bash
+   python -m venv venv
+
+   # Windows:
+   venv\Scripts\activate
+
+   # Mac/Linux:
+   source venv/bin/activate
+   ```
+
+3. **Instal seluruh *library* yang dibutuhkan:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Buat file `.env` di folder utama proyek dan isi dengan format berikut:**
+   ```env
+   DATABASE_URL=postgresql+psycopg://user:password@host/nama_database
+   SECRET_KEY=isi_dengan_kode_rahasia_bebas
+   ALGORITHM=HS256
+   ACCESS_TOKEN_EXPIRE_MINUTES=30
+   ```
+
+5. **Jalankan server:**
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+   
 ## Dokumentasi API (Hasil Uji Postman)
 
 ### 1. Register Akun Baru
@@ -65,13 +80,15 @@ RESTful API sederhana untuk mengelola daftar tugas (To-Do List) menggunakan **Py
   "token_type": "bearer"
   }
 
-### 3. Manajemen Tugas (Wajib menyertakan Header Authorization: Bearer <access_token>)
-  Method	 Endpoint	    Deskripsi
-  POST	     /items/	    Menambah tugas baru
-  GET	     /items/	    Melihat semua tugas milik pengguna
-  GET	  /items/{item_id}	Melihat detail 1 tugas berdasarkan ID
-  PUT	  /items/{item_id}	Memperbarui data tugas berdasarkan ID
-  DELETE  /items/{item_id}	Menghapus tugas berdasarkan ID
+### 3. Manajemen Tugas (Wajib menyertakan Header Authorization: Bearer <access_token>)  
+| Method | Endpoint | Deskripsi |
+| :--- | :--- | :--- |
+| `POST` | `/items/` | Menambah tugas baru |
+| `GET` | `/items/` | Melihat semua tugas milik pengguna |
+| `GET` | `/items/{item_id}` | Melihat detail 1 tugas berdasarkan ID |
+| `PUT` | `/items/{item_id}` | Memperbarui data tugas berdasarkan ID |
+| `DELETE` | `/items/{item_id}` | Menghapus tugas berdasarkan ID |
+
 * **Contoh Request POST /items/ (JSON):**
   ```json
   {
