@@ -9,7 +9,6 @@ class User(Base):
     username = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
 
-    # Menghubungkan user dengan daftar tugas miliknya
     items = relationship("Item", back_populates="owner")
 
 class Item(Base):
@@ -21,5 +20,4 @@ class Item(Base):
     is_completed = Column(Boolean, default=False)
     owner_id = Column(Integer, ForeignKey("users.id"))
 
-    # Penanda siapa pemilik tugas ini
     owner = relationship("User", back_populates="items")

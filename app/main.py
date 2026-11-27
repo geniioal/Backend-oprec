@@ -11,7 +11,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Menghubungkan router ke aplikasi utama
 app.include_router(users.router)
 app.include_router(items.router)
 

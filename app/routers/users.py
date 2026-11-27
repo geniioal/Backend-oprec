@@ -7,7 +7,7 @@ router = APIRouter(tags=["Authentication"])
 
 @router.post("/register", response_model=schemas.UserResponse, status_code=status.HTTP_201_CREATED)
 def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_db)):
-    # 1. Cek apakah username sudah dipakai orang lain
+
     existing_user = db.query(models.User).filter(models.User.username == user.username).first()
     if existing_user:
         raise HTTPException(
@@ -15,7 +15,6 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
             detail="Username sudah terdaftar, silakan pilih username lain"
         )
     
-    # 2. Acak (hash) password sebelum disimpan ke database
     hashed_pwd = auth.get_password_hash(user.password)
     new_user = models.User(username=user.username, hashed_password=hashed_pwd)
     
@@ -26,10 +25,9 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
 
 @router.post("/login", response_model=schemas.Token)
 def login_user(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(database.get_db)):
-    # 1. Cari user berdasarkan username
+
     user = db.query(models.User).filter(models.User.username == form_data.username).first()
-    
-    # 2. Cek apakah user ada dan password-nya cocok
+
     if not user or not auth.verify_password(form_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -37,6 +35,5 @@ def login_user(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = D
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    # 3. Buat token JWT yang berisi identitas username
     access_token = auth.create_access_token(data={"sub": user.username})
     return {"access_token": access_token, "token_type": "bearer"}

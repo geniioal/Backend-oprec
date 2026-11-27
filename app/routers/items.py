@@ -5,7 +5,7 @@ from .. import models, schemas, auth, database
 
 router = APIRouter(prefix="/items", tags=["Items (Tugas)"])
 
-# 1. CREATE: Tambah tugas baru
+# 1. CREATE: 
 @router.post("/", response_model=schemas.ItemResponse, status_code=status.HTTP_201_CREATED)
 def create_item(
     item: schemas.ItemCreate,
@@ -18,7 +18,7 @@ def create_item(
     db.refresh(new_item)
     return new_item
 
-# 2. READ ALL: Lihat semua tugas milik user yang sedang login
+# 2. READ ALL: 
 @router.get("/", response_model=List[schemas.ItemResponse])
 def read_items(
     db: Session = Depends(database.get_db),
@@ -26,7 +26,7 @@ def read_items(
 ):
     return db.query(models.Item).filter(models.Item.owner_id == current_user.id).all()
 
-# 3. READ ONE: Lihat detail 1 tugas berdasarkan ID
+# 3. READ ONE:
 @router.get("/{item_id}", response_model=schemas.ItemResponse)
 def read_item(
     item_id: int,
@@ -41,7 +41,7 @@ def read_item(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Tugas tidak ditemukan")
     return item
 
-# 4. UPDATE: Ubah data tugas
+# 4. UPDATE: 
 @router.put("/{item_id}", response_model=schemas.ItemResponse)
 def update_item(
     item_id: int,
@@ -56,7 +56,6 @@ def update_item(
     if not item:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Tugas tidak ditemukan")
 
-    # Perbarui hanya kolom yang dikirim oleh user
     update_data = item_update.model_dump(exclude_unset=True)
     for key, value in update_data.items():
         setattr(item, key, value)
@@ -65,7 +64,7 @@ def update_item(
     db.refresh(item)
     return item
 
-# 5. DELETE: Hapus tugas
+# 5. DELETE: 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_item(
     item_id: int,

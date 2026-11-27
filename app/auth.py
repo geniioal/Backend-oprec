@@ -16,21 +16,16 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 30))
 
-# Pengaturan enkripsi password menggunakan bcrypt
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-# Menentukan URL tempat user mengambil token saat login
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
-# Fungsi untuk mengacak password
 def get_password_hash(password: str):
     return pwd_context.hash(password)
 
-# Fungsi untuk mengecek kecocokan password asli dengan password teracak
 def verify_password(plain_password: str, hashed_password: str):
     return pwd_context.verify(plain_password, hashed_password)
 
-# Fungsi untuk membuat token JWT
 def create_access_token(data: dict):
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -38,7 +33,6 @@ def create_access_token(data: dict):
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
 
-# Fungsi "Satpam": Mengecek token di setiap request dan mencari siapa pemiliknya
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(database.get_db)):
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
